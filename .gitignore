@@ -1,0 +1,21 @@
+# Скомпилированные файлы
+*.class
+
+# Логи
+*.log
+
+# Папки сборщиков (Maven/Gradle)
+target/
+build/
+
+# Настройки IDE (IntelliJ IDEA, NetBeans, Eclipse)
+.idea/
+*.iml
+.settings/
+.project
+.classpath
+nbproject/
+build/
+nbbuild/
+dist/
+nbdist/
