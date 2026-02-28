@@ -1,5 +1,6 @@
 package hangman;
 
+import java.nio.charset.StandardCharsets;
 import java.util.Scanner;
 
 public class InputHandler {
@@ -8,7 +9,7 @@ public class InputHandler {
     private final Renderer renderer;
 
     public InputHandler(Renderer renderer) {
-        this.scanner = new Scanner(System.in);
+        this.scanner = new Scanner(System.in, StandardCharsets.UTF_8);
         this.renderer = renderer;
     }
 
@@ -33,11 +34,7 @@ public class InputHandler {
     }
 
     private boolean isEnteredLetterValid(char letter) {
-        if (letter == '¨' || (letter >= 'À' && letter <= 'ß')) {
-            return true;
-        } else {
-            return false;
-        }
+        return letter == 'Ğ' || (letter >= 'Ğ' && letter <= 'Ğ¯');
     }
 
     public boolean enterYesOrNo(String message) {
@@ -47,15 +44,13 @@ public class InputHandler {
             String input = scanner.nextLine().toUpperCase();
             if (input.length() == 1) {
                 char letter = input.charAt(0);
+                if (letter == 'Ğ') return false;
+                if (letter == 'Ğ”') return true;
                 if (!isEnteredLetterValid(letter)) {
                     renderer.printNotRussianLetterMessage();
-                    renderer.printRequestForLetter();
-                } else if (letter != 'Í' && letter != 'Ä') {
                     renderer.printEnterYesOrNoMessage();
-                } else if (letter == 'Í') {
-                    return false;
                 } else {
-                    return true;
+                    renderer.printEnterYesOrNoMessage();
                 }
             } else if (input.isEmpty()) {
                 renderer.printBlankInputMessage();
@@ -64,9 +59,5 @@ public class InputHandler {
                 renderer.printOnlyYesOrNoMessage();
             }
         }
-    }
-
-    public void close() {
-        scanner.close();
     }
 }

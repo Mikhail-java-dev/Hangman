@@ -10,7 +10,9 @@ import java.util.Random;
 
 public class Dictionary {
 
+    private final int MIN_WORDS_LENGTH = 5;
     private final List<String> gameDictionary;
+    Random random = new Random();
 
     public Dictionary() throws IOException {
         this.gameDictionary = prepareDictionary();
@@ -23,7 +25,7 @@ public class Dictionary {
         List<String> filteredDictionary = new ArrayList<>();
 
         for (String s : temporaryDictionary) {
-            if (s.length() >= 5) {
+            if (s.length() >= MIN_WORDS_LENGTH) {
                 filteredDictionary.add(s);
             }
         }
@@ -31,9 +33,7 @@ public class Dictionary {
     }
 
     public String selectSecretWord() {
-        Random random = new Random();
         int randomNumber = random.nextInt(gameDictionary.size());
-        String word = gameDictionary.get(randomNumber).toUpperCase();
-        return word;
+        return gameDictionary.get(randomNumber).toUpperCase();
     }
 }

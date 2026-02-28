@@ -1,5 +1,7 @@
 package hangman;
 
+import java.util.Arrays;
+
 public class SecretWord {
 
     private final String secretWord;
@@ -14,9 +16,7 @@ public class SecretWord {
 
     private char[] createWordMask(String secretWord) {
         char[] wordMaskArray = new char[secretWord.length()];
-        for (int i = 0; i < wordMaskArray.length; i++) {
-            wordMaskArray[i] = '*';
-        }
+        Arrays.fill(wordMaskArray, '*');
         return wordMaskArray;
     }
 
@@ -43,7 +43,7 @@ public class SecretWord {
     public String returnWordMaskToDisplay() {
         StringBuilder sb = new StringBuilder();
         for (char ch : wordMask) {
-            sb.append(ch + " ");
+            sb.append(ch).append(" ");
         }
         return sb.toString();
     }

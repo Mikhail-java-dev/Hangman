@@ -4,7 +4,7 @@ import java.io.IOException;
 
 public class Main {
 
-    public static void main(String[] args) {
+    public static void main (String[] args) {
         try {
             Dictionary dictionary = new Dictionary();
             Renderer renderer = new Renderer();
@@ -12,7 +12,7 @@ public class Main {
             Game game = new Game(dictionary, renderer, inputHandler);
             game.startGame();
         } catch (IOException ex) {
-            System.err.println("Критическая ошибка: не удалось загрузить словарь для игры.");
+            System.err.println("РљСЂРёС‚РёС‡РµСЃРєР°СЏ РѕС€РёР±РєР°: РЅРµ СѓРґР°Р»РѕСЃСЊ Р·Р°РіСЂСѓР·РёС‚СЊ СЃР»РѕРІР°СЂСЊ РґР»СЏ РёРіСЂС‹.");
             System.err.println("Details: game dictionary could not be loaded - " + ex.getMessage());
             System.exit(1);
         }

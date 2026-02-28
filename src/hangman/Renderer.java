@@ -4,84 +4,90 @@ import java.util.List;
 
 public class Renderer {
 
-    private static final String USED_LETTERS_LIST = "Вы использовали следующие буквы:";
-    private static final String WELCOME = "Привет!";
-    private static final String USER_WINS = "Вы победили. Поздравляем!";
-    private static final String SECRET_WORD_USED = "Загаданное слово:";
-    private static final String USER_LOST = "Вы сделали максимальное количество ошибок и проиграли :(";
-    private static final String ERRORS_COUNT = "Количество ошибок:";
-    private static final String ALREADY_USED_LETTER = "Вы уже вводили эту букву. Пожалуйста, предложите другой вариант";
-    private static final String LETTER_GUESSED = "Такая буква есть!";
-    private static final String WRONG_LETTER = "Увы, такой буквы нет...";
-    private static final String GOOD_BYE = "Принято. Хорошего дня!";
-    private static final String REQUEST_FOR_LETTER = "Введите букву:";
-    private static final String ONLY_ONE_LETTER_ALLOWED = "Нужна только одна буква. Пожалуйста, предложите другой вариант:";
-    private static final String BLANK_INPUT = "Вы не ввели ничего, а мне нужна буква";
-    private static final String ONLY_RUSSIAN_LETTER_ALLOWED = "Необходимо ввести букву алфавита русского языка";
-    private static final String TRY_AGAIN = "Попробуйте еще раз";
-    private static final String ENTER_YES_OR_NO = "Введите [Д]а или [Н]ет:";
-    private static final String ENTER_Y_OR_N_ONLY = "Введите только одну букву - [Д] или [Н]:";
-    public static final String PLAY_OR_NOT = "Сыграем в \"Виселицу\"?";
-    public static final String REQUEST_FOR_ANOTHER_ROUND = "Сыграть еще один раунд?";
-
-    private static final String HANGMAN_HEADER = "                                               \n"
-            + "  /\\  /\\__ _ _ __   __ _ _ __ ___   __ _ _ __  \n"
-            + " / /_/ / _` | '_ \\ / _` | '_ ` _ \\ / _` | '_ \\ \n"
-            + "/ __  / (_| | | | | (_| | | | | | | (_| | | | |\n"
-            + "\\/ /_/ \\__,_|_| |_|\\__, |_| |_| |_|\\__,_|_| |_|\n"
-            + "                   |___/                       ";
-
-    private static final String VICTORY = " +-+-+-+-+-+-+-+\n"
-            + " |П|О|Б|Е|Д|А|!|\n"
-            + " +-+-+-+-+-+-+-+";
-
+    private static final String USED_LETTERS_LIST = "Р’С‹ РёСЃРїРѕР»СЊР·РѕРІР°Р»Рё СЃР»РµРґСѓСЋС‰РёРµ Р±СѓРєРІС‹:";
+    private static final String WELCOME = "Р—РґСЂР°РІСЃС‚РІСѓР№С‚Рµ!";
+    private static final String USER_WINS = "Р’С‹ РїРѕР±РµРґРёР»Рё. РџРѕР·РґСЂР°РІР»СЏРµРј!";
+    private static final String SECRET_WORD_USED = "Р—Р°РіР°РґР°РЅРЅРѕРµ СЃР»РѕРІРѕ:";
+    private static final String USER_LOST = "Р’С‹ СЃРґРµР»Р°Р»Рё РјР°РєСЃРёРјР°Р»СЊРЅРѕРµ РєРѕР»РёС‡РµСЃС‚РІРѕ РѕС€РёР±РѕРє Рё РїСЂРѕРёРіСЂР°Р»Рё :(";
+    private static final String ALREADY_USED_LETTER = "Р’С‹ СѓР¶Рµ РІРІРѕРґРёР»Рё СЌС‚Сѓ Р±СѓРєРІСѓ. РџРѕР¶Р°Р»СѓР№СЃС‚Р°, РїСЂРµРґР»РѕР¶РёС‚Рµ РґСЂСѓРіРѕР№ РІР°СЂРёР°РЅС‚";
+    private static final String LETTER_GUESSED = "РўР°РєР°СЏ Р±СѓРєРІР° РµСЃС‚СЊ!";
+    private static final String WRONG_LETTER = "РЈРІС‹, С‚Р°РєРѕР№ Р±СѓРєРІС‹ РЅРµС‚...";
+    private static final String GOOD_BYE = "РџСЂРёРЅСЏС‚Рѕ. РҐРѕСЂРѕС€РµРіРѕ РґРЅСЏ!";
+    private static final String REQUEST_FOR_LETTER = "Р’РІРµРґРёС‚Рµ Р±СѓРєРІСѓ:";
+    private static final String ONLY_ONE_LETTER_ALLOWED = "РќСѓР¶РЅР° С‚РѕР»СЊРєРѕ РѕРґРЅР° Р±СѓРєРІР°. РџРѕР¶Р°Р»СѓР№СЃС‚Р°, РїСЂРµРґР»РѕР¶РёС‚Рµ РґСЂСѓРіРѕР№ РІР°СЂРёР°РЅС‚";
+    private static final String BLANK_INPUT = "Р’С‹ РЅРµ РІРІРµР»Рё РЅРёС‡РµРіРѕ, Р° РјРЅРµ РЅСѓР¶РЅР° Р±СѓРєРІР°";
+    private static final String ONLY_RUSSIAN_LETTER_ALLOWED = "РќРµРѕР±С…РѕРґРёРјРѕ РІРІРµСЃС‚Рё Р±СѓРєРІСѓ Р°Р»С„Р°РІРёС‚Р° СЂСѓСЃСЃРєРѕРіРѕ СЏР·С‹РєР°";
+    private static final String ENTER_YES_OR_NO = "Р’РІРµРґРёС‚Рµ [Р”]Р° РёР»Рё [Рќ]РµС‚:";
+    private static final String ENTER_Y_OR_N_ONLY = "Р’РІРµРґРёС‚Рµ С‚РѕР»СЊРєРѕ РѕРґРЅСѓ Р±СѓРєРІСѓ - [Р”] РёР»Рё [Рќ]:";
+    public static final String PLAY_OR_NOT = "РЎС‹РіСЂР°РµРј РІ \"Р’РёСЃРµР»РёС†Сѓ\"?";
+    public static final String REQUEST_FOR_ANOTHER_ROUND = "РЎС‹РіСЂР°С‚СЊ РµС‰Рµ РѕРґРёРЅ СЂР°СѓРЅРґ?";
+    private static final String HANGMAN_HEADER = """
+            в–€в–€в•—  в–€в–€в•— в–€в–€в–€в–€в–€в•— в–€в–€в–€в•—   в–€в–€в•— в–€в–€в–€в–€в–€в–€в•— в–€в–€в–€в•—   в–€в–€в–€в•— в–€в–€в–€в–€в–€в•— в–€в–€в–€в•—   в–€в–€в•—
+            в–€в–€в•‘  в–€в–€в•‘в–€в–€в•”в•ђв•ђв–€в–€в•—в–€в–€в–€в–€в•—  в–€в–€в•‘в–€в–€в•”в•ђв•ђв•ђв•ђв•ќ в–€в–€в–€в–€в•— в–€в–€в–€в–€в•‘в–€в–€в•”в•ђв•ђв–€в–€в•—в–€в–€в–€в–€в•—  в–€в–€в•‘
+            в–€в–€в–€в–€в–€в–€в–€в•‘в–€в–€в–€в–€в–€в–€в–€в•‘в–€в–€в•”в–€в–€в•— в–€в–€в•‘в–€в–€в•‘  в–€в–€в–€в•—в–€в–€в•”в–€в–€в–€в–€в•”в–€в–€в•‘в–€в–€в–€в–€в–€в–€в–€в•‘в–€в–€в•”в–€в–€в•— в–€в–€в•‘
+            в–€в–€в•”в•ђв•ђв–€в–€в•‘в–€в–€в•”в•ђв•ђв–€в–€в•‘в–€в–€в•‘в•љв–€в–€в•—в–€в–€в•‘в–€в–€в•‘   в–€в–€в•‘в–€в–€в•‘в•љв–€в–€в•”в•ќв–€в–€в•‘в–€в–€в•”в•ђв•ђв–€в–€в•‘в–€в–€в•‘в•љв–€в–€в•—в–€в–€в•‘
+            в–€в–€в•‘  в–€в–€в•‘в–€в–€в•‘  в–€в–€в•‘в–€в–€в•‘ в•љв–€в–€в–€в–€в•‘в•љв–€в–€в–€в–€в–€в–€в•”в•ќв–€в–€в•‘ в•љв•ђв•ќ в–€в–€в•‘в–€в–€в•‘  в–€в–€в•‘в–€в–€в•‘ в•љв–€в–€в–€в–€в•‘
+            в•љв•ђв•ќ  в•љв•ђв•ќв•љв•ђв•ќ  в•љв•ђв•ќв•љв•ђв•ќ  в•љв•ђв•ђв•ђв•ќ в•љв•ђв•ђв•ђв•ђв•ђв•ќ в•љв•ђв•ќ     в•љв•ђв•ќв•љв•ђв•ќ  в•љв•ђв•ќв•љв•ђв•ќ  в•љв•ђв•ђв•ђв•ќ
+            """;
+    private static final String VICTORY_ASCII_ART = """
+             +-+-+-+-+-+-+-+
+             |Рџ|Рћ|Р‘|Р•|Р”|Рђ|!|
+             +-+-+-+-+-+-+-+\
+            """;
     private static final String[] GALLOWS_STAGES_ARRAY = {
-        "  +---+\n"
-        + "  |   |\n"
-        + "      |\n"
-        + "      |\n"
-        + "      |\n"
-        + "      |\n"
-        + "=========",
-        "  +---+\n"
-        + "  |   |\n"
-        + "  O   |\n"
-        + "      |\n"
-        + "      |\n"
-        + "      |\n"
-        + "=========",
-        "  +---+\n"
-        + "  |   |\n"
-        + "  O   |\n"
-        + "  |   |\n"
-        + "      |\n"
-        + "      |\n"
-        + "=========",
-        "  +---+\n"
-        + "  |   |\n"
-        + "  O   |\n"
-        + " /|   |\n"
-        + "      |\n"
-        + "      |\n"
-        + "=========", "  +---+\n"
-        + "  |   |\n"
-        + "  O   |\n"
-        + " /|\\  |\n"
-        + "      |\n"
-        + "      |\n"
-        + "=========", "  +---+\n"
-        + "  |   |\n"
-        + "  O   |\n"
-        + " /|\\  |\n"
-        + " /    |\n"
-        + "      |\n"
-        + "=========", "  +---+\n"
-        + "  |   |\n"
-        + "  O   |\n"
-        + " /|\\  |\n"
-        + " / \\  |\n"
-        + "      |\n"
-        + "========="};
+            """
+  +---+
+  |   |
+      |
+      |
+      |
+      |
+=========""",
+            """
+  +---+
+  |   |
+  O   |
+      |
+      |
+      |
+=========""",
+            """
+  +---+
+  |   |
+  O   |
+  |   |
+      |
+      |
+=========""",
+            """
+  +---+
+  |   |
+  O   |
+ /|   |
+      |
+      |
+=========""", """
+  +---+
+  |   |
+  O   |
+ /|\\  |
+      |
+      |
+=========""", """
+  +---+
+  |   |
+  O   |
+ /|\\  |
+ /    |
+      |
+=========""", """
+  +---+
+  |   |
+  O   |
+ /|\\  |
+ / \\  |
+      |
+========="""};
 
     public void printHeader() {
         System.out.println(HANGMAN_HEADER);
@@ -90,7 +96,7 @@ public class Renderer {
 
     public void printGallows(int errorsQuantity) {
         if (errorsQuantity < 0 || errorsQuantity >= GALLOWS_STAGES_ARRAY.length) {
-            System.out.println("Ошибка: состояние виселицы не определено");
+            System.out.println("РћС€РёР±РєР°: СЃРѕСЃС‚РѕСЏРЅРёРµ РІРёСЃРµР»РёС†С‹ РЅРµ РѕРїСЂРµРґРµР»РµРЅРѕ");
             return;
         }
         System.out.println();
@@ -141,14 +147,14 @@ public class Renderer {
     public void printUsedLetters(List<Character> usedLetters) {
         StringBuilder sb = new StringBuilder();
         for (char ch : usedLetters) {
-            sb.append(ch + " ");
+            sb.append(ch).append(" ");
         }
-        System.out.print(USED_LETTERS_LIST + " " + sb.toString() + "\n");
+        System.out.print(USED_LETTERS_LIST + " " + sb + "\n");
     }
 
     public void printWinMessage(String word) {
         System.out.println();
-        System.out.println(VICTORY);
+        System.out.println(VICTORY_ASCII_ART);
         System.out.println(USER_WINS);
         System.out.println(SECRET_WORD_USED + " " + word);
     }
